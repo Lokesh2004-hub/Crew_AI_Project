@@ -33,7 +33,7 @@ def get_llm(temperature: float = 0.3) -> LLM:
     if not key:
         raise HTTPException(status_code=503, detail="GEMINI_API_KEY is not configured")
     return LLM(
-        model=os.getenv("GEMINI_MODEL", "gemini/gemini-3.1-flash-lite-preview"),
+        model=os.getenv("GEMINI_MODEL", "gemini-3-flash-preview"),
         api_key=key,
         temperature=temperature,
     )
