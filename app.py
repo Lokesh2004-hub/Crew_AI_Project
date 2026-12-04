@@ -22,6 +22,10 @@ from crewai import Agent, Crew, LLM, Process, Task
 from crewai.tools import tool
 
 app = FastAPI(title="CrewAI Assignments API", version="1.0.0")
+@app.get("/")
+@app.head("/")
+def health_check():
+    return {"status": "ok"}
 
 
 class Query(BaseModel):
